@@ -1,0 +1,236 @@
+(function () {
+  "use strict";
+  var doc = document.documentElement;
+  doc.classList.remove("no-js");
+
+  var cfg = window.SITE_CONFIG || {};
+  var DEFAULT_NAME = "Motor City Tow & Recovery";
+
+  /* ---------- Fill in business details from config.js ---------- */
+  var addr = cfg.address || {};
+  var addressFull = [addr.street, addr.city, [addr.region, addr.postalCode].filter(Boolean).join(" ")]
+    .filter(Boolean).join(", ");
+  var values = {
+    businessName: cfg.businessName,
+    legalName: cfg.legalName,
+    slogan: cfg.slogan,
+    phoneDisplay: cfg.phoneDisplay,
+    email: cfg.email,
+    addressFull: addressFull,
+    hoursShort: cfg.hoursShort,
+    hoursLong: cfg.hoursLong
+  };
+
+  document.querySelectorAll("[data-cfg]").forEach(function (el) {
+    var v = values[el.getAttribute("data-cfg")];
+    if (v) el.textContent = v;
+  });
+
+  if (cfg.phoneLink) {
+    document.querySelectorAll("[data-tel]").forEach(function (el) {
+      el.setAttribute("href", "tel:" + cfg.phoneLink);
+    });
+  }
+  if (cfg.email) {
+    document.querySelectorAll("[data-mailto]").forEach(function (el) {
+      el.setAttribute("href", "mailto:" + cfg.email);
+    });
+  }
+
+  document.querySelectorAll("[data-cfg-list]").forEach(function (el) {
+    var list = cfg[el.getAttribute("data-cfg-list")];
+    if (!Array.isArray(list) || !list.length) return;
+    el.innerHTML = "";
+    list.forEach(function (item) {
+      var li = document.createElement("li");
+      li.textContent = item;
+      el.appendChild(li);
+    });
+  });
+
+  if (cfg.mapQuery) {
+    var map = document.querySelector("[data-map]");
+    if (map) {
+      map.src = "https://maps.google.com/maps?q=" + encodeURIComponent(cfg.mapQuery) +
+        "&z=" + (cfg.mapZoom || 10) + "&output=embed";
+    }
+  }
+
+  // Keep the page title and logo alt text in step if the business name changes
+  if (cfg.businessName && cfg.businessName !== DEFAULT_NAME) {
+    document.title = document.title.split(DEFAULT_NAME).join(cfg.businessName);
+    document.querySelectorAll("img[alt*='Motor City']").forEach(function (img) {
+      img.alt = cfg.businessName + " logo";
+    });
+  }
+
+  document.querySelectorAll("[data-year]").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- Structured data for search engines (local business) ---------- */
+  try {
+    var ld = {
+      "@context": "https://schema.org",
+      "@type": "AutomotiveBusiness",
+      "additionalType": "https://en.wikipedia.org/wiki/Tow_truck",
+      "name": cfg.businessName || DEFAULT_NAME,
+      "legalName": cfg.legalName,
+      "slogan": cfg.slogan,
+      "description": "24/7 towing, flatbed towing, accident recovery and roadside assistance in Detroit and Metro Detroit.",
+      "url": cfg.siteUrl,
+      "image": (cfg.siteUrl || "") + "assets/img/flatbed.jpg",
+      "logo": (cfg.siteUrl || "") + "assets/img/logo.png",
+      "telephone": cfg.phoneLink,
+      "email": cfg.email,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": addr.city,
+        "addressRegion": addr.region,
+        "postalCode": addr.postalCode || undefined,
+        "addressCountry": addr.country
+      },
+      "areaServed": (cfg.serviceArea || []).map(function (a) {
+        return { "@type": /County/.test(a) ? "AdministrativeArea" : "City", "name": a + ", MI" };
+      }),
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }],
+      "makesOffer": ["Emergency towing", "Accident recovery", "Flatbed towing", "Roadside assistance",
+        "Vehicle transportation", "Jump-starts", "Tire changes", "Vehicle lockout assistance",
+        "Fuel delivery", "Winch-out services", "Vehicle storage"].map(function (s) {
+        return { "@type": "Offer", "itemOffered": { "@type": "Service", "name": s } };
+      })
+    };
+    var s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
+  } catch (e) { /* ignore */ }
+
+  /* ---------- Header + mobile menu ---------- */
+  var header = document.querySelector(".header");
+  var onScroll = function () {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 10);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("nav-open", open);
+  }
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setMenu(false);
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 920) setMenu(false);
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById("contact-form");
+  if (form) {
+    var status = form.querySelector(".form__status");
+    var setStatus = function (msg, type) {
+      status.textContent = msg;
+      status.className = "form__status" + (type ? " is-" + type : "");
+    };
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var required = ["name", "phone", "service"];
+      var missing = [];
+      required.forEach(function (n) {
+        var field = form.elements[n];
+        var ok = field && field.value.trim() !== "";
+        field.classList.toggle("is-invalid", !ok);
+        if (!ok) missing.push(field);
+      });
+      var emailField = form.elements.email;
+      if (emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
+        emailField.classList.add("is-invalid");
+        missing.push(emailField);
+      } else {
+        emailField.classList.remove("is-invalid");
+      }
+      if (missing.length) {
+        setStatus("Please fill in your name, phone number and the service you need.", "error");
+        missing[0].focus();
+        return;
+      }
+
+      var data = new FormData(form);
+      var btn = form.querySelector("button[type=submit]");
+
+      if (cfg.formEndpoint) {
+        btn.disabled = true;
+        setStatus("Sending...");
+        fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+          .then(function (res) {
+            if (!res.ok) throw new Error("bad status");
+            form.reset();
+            setStatus("Thanks! Your request was sent. We'll call you back shortly.", "ok");
+          })
+          .catch(function () {
+            setStatus("Sorry, the form couldn't be sent. Please call us instead.", "error");
+          })
+          .then(function () { btn.disabled = false; });
+        return;
+      }
+
+      // No form service set yet: open the visitor's email app with the request filled in.
+      var lines = [
+        "Name: " + data.get("name"),
+        "Phone: " + data.get("phone"),
+        "Email: " + (data.get("email") || "-"),
+        "Service: " + data.get("service"),
+        "Vehicle: " + (data.get("vehicle") || "-"),
+        "Pickup location: " + (data.get("location") || "-"),
+        "",
+        "Details:",
+        data.get("message") || "-"
+      ];
+      var subject = "Tow request: " + data.get("service");
+      window.location.href = "mailto:" + (cfg.email || "") +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
+      setStatus("Your email app should open with your request filled in. Just press send.", "ok");
+    });
+
+    form.querySelectorAll("input, select, textarea").forEach(function (el) {
+      el.addEventListener("input", function () { el.classList.remove("is-invalid"); });
+    });
+  }
+})();
