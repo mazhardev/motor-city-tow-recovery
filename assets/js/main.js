@@ -147,8 +147,15 @@
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) placeMenu();
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
+  }
+  // Start the mobile menu right under the header, wherever the header sits on screen
+  function placeMenu() {
+    if (!header || !nav) return;
+    var bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    nav.style.top = bottom + "px";
   }
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
@@ -161,8 +168,22 @@
       if (e.key === "Escape") setMenu(false);
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 920) setMenu(false);
+      if (window.innerWidth > 920) { setMenu(false); nav.style.top = ""; }
+      else if (nav.classList.contains("is-open")) placeMenu();
     });
+  }
+
+  /* ---------- Mobile call bar: show once the hero's own buttons scroll away ---------- */
+  var mobilebar = document.querySelector(".mobilebar");
+  var heroActions = document.querySelector(".hero__actions");
+  if (mobilebar) {
+    if (heroActions && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        mobilebar.classList.toggle("is-visible", !entries[0].isIntersecting);
+      }, { threshold: 0 }).observe(heroActions);
+    } else {
+      mobilebar.classList.add("is-visible");
+    }
   }
 
   /* ---------- Reveal on scroll ---------- */
