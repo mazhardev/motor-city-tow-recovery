@@ -63,6 +63,7 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
 .btn--outline { color: var(--text); border-color: var(--line-strong); }
 .btn--outline:hover { border-color: var(--text); }
 .btn--block { width: 100%; }
+.btn--wa .wa-icon { width: 18px; height: 18px; display: block; }
 
 .link-arrow {
   display: inline-flex; gap: .7em; align-items: center; white-space: nowrap;

@@ -4,6 +4,27 @@
   doc.classList.remove("no-js");
 
   var cfg = window.SITE_CONFIG || {};
+
+  /* Build a WhatsApp click-to-chat link with the request typed in.
+     Returns "" if no valid number is set. */
+  function buildWhatsAppUrl(number, f, businessName) {
+    var digits = String(number || "").replace(/\D/g, "");
+    if (digits.length < 8) return "";
+    var clean = function (v) { return String(v || "").trim(); };
+    var lines = [
+      "Hi " + (businessName || "there") + ", I need help.",
+      "",
+      "Name: " + clean(f.name),
+      "Phone: " + clean(f.phone)
+    ];
+    if (clean(f.email)) lines.push("Email: " + clean(f.email));
+    lines.push("Service: " + clean(f.service));
+    if (clean(f.vehicle)) lines.push("Vehicle: " + clean(f.vehicle));
+    if (clean(f.location)) lines.push("Pickup location: " + clean(f.location));
+    if (clean(f.message)) { lines.push(""); lines.push("Details: " + clean(f.message)); }
+    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  window.buildWhatsAppUrl = buildWhatsAppUrl;
   var DEFAULT_NAME = "Motor City Tow & Recovery";
 
   /* ---------- Fill in business details from config.js ---------- */
@@ -197,42 +218,26 @@
         return;
       }
 
-      var data = new FormData(form);
-      var btn = form.querySelector("button[type=submit]");
+      var url = buildWhatsAppUrl(cfg.whatsappNumber, {
+        name: form.elements.name.value,
+        phone: form.elements.phone.value,
+        email: form.elements.email.value,
+        service: form.elements.service.value,
+        vehicle: form.elements.vehicle.value,
+        location: form.elements.location.value,
+        message: form.elements.message.value
+      }, cfg.businessName);
 
-      if (cfg.formEndpoint) {
-        btn.disabled = true;
-        setStatus("Sending...");
-        fetch(cfg.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-          .then(function (res) {
-            if (!res.ok) throw new Error("bad status");
-            form.reset();
-            setStatus("Thanks! Your request was sent. We'll call you back shortly.", "ok");
-          })
-          .catch(function () {
-            setStatus("Sorry, the form couldn't be sent. Please call us instead.", "error");
-          })
-          .then(function () { btn.disabled = false; });
+      if (!url) {
+        setStatus("Sorry, the form isn't set up yet. Please call us instead.", "error");
         return;
       }
 
-      // No form service set yet: open the visitor's email app with the request filled in.
-      var lines = [
-        "Name: " + data.get("name"),
-        "Phone: " + data.get("phone"),
-        "Email: " + (data.get("email") || "-"),
-        "Service: " + data.get("service"),
-        "Vehicle: " + (data.get("vehicle") || "-"),
-        "Pickup location: " + (data.get("location") || "-"),
-        "",
-        "Details:",
-        data.get("message") || "-"
-      ];
-      var subject = "Tow request: " + data.get("service");
-      window.location.href = "mailto:" + (cfg.email || "") +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      setStatus("Your email app should open with your request filled in. Just press send.", "ok");
+      // Open WhatsApp: the app on phones, WhatsApp Web / Desktop in a new tab on computers.
+      var win = window.open(url, "_blank");
+      if (win) { try { win.opener = null; } catch (err) { /* ignore */ } }
+      else { window.location.href = url; }
+      setStatus("WhatsApp is opening with your request typed in. Just press send there.", "ok");
     });
 
     form.querySelectorAll("input, select, textarea").forEach(function (el) {

@@ -30,10 +30,10 @@ window.SITE_CONFIG = {
   mapQuery: "15305 Schoolcraft St, Detroit, MI 48227",
   mapZoom: 11,
 
-  // Contact form: paste a form service URL here (for example a free Formspree form:
-  // "https://formspree.io/f/xxxxxxx"). Leave empty and the form opens the visitor's
-  // email app with the request filled in, addressed to the email above.
-  formEndpoint: "",
+  // Contact form: pressing Send opens WhatsApp with the visitor's request already typed,
+  // addressed to this number. Digits only, with country code (1 for the US), no + or spaces.
+  // PLACEHOLDER - replace with the business's real WhatsApp number.
+  whatsappNumber: "13135550100",
 
   // Live website address (used for search engines and link previews)
   siteUrl: "https://mazhardev.github.io/motor-city-tow-recovery/"

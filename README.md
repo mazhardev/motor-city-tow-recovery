@@ -8,16 +8,16 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages.
 Everything that changes per business lives in **`assets/js/config.js`**:
 business name, slogan, phone, email, address, hours, service area, map location and the contact form address.
 
-**Still placeholders (waiting on the client):** phone number and email. Address: 15305 Schoolcraft St, Detroit, MI 48227.
+**Still placeholders (waiting on the client):** phone number, email and WhatsApp number. Address: 15305 Schoolcraft St, Detroit, MI 48227.
 
 The page title and description in the `<head>` of `index.html` also mention the name and city
 for search engines; update them if the business name changes.
 
 ## Contact form
 
-By default the form opens the visitor's email app with the request filled in, addressed to the email in `config.js`.
-To receive submissions directly instead, create a free form (for example on Formspree) and paste its URL into
-`formEndpoint` in `config.js`.
+Pressing **Send Request** (with the WhatsApp icon) opens WhatsApp (the app on phones, WhatsApp Web on computers) with the visitor's
+request already typed, addressed to `whatsappNumber` in `config.js`. The visitor then presses send in WhatsApp.
+**The number is a placeholder** until the client sends their real WhatsApp number.
 
 ## Files
 
