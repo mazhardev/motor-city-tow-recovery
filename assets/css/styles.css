@@ -220,7 +220,7 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
 /* Story */
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .story__media { overflow: hidden; aspect-ratio: 4 / 3.2; background: var(--surface); }
-.story__media img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.story__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 .story__body p { color: var(--muted); font-size: 1rem; max-width: 56ch; }
 .story__body .section__title { margin-bottom: 26px; max-width: 20ch; }
 .story__body .stats { margin-top: 34px; }
