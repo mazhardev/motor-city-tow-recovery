@@ -155,6 +155,11 @@
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     reveals.forEach(function (el) { io.observe(el); });
+    // Safety net: show everything after a moment even if it was never scrolled into view
+    // (full-page screenshots, some crawlers, very fast scrolling).
+    setTimeout(function () {
+      reveals.forEach(function (el) { el.classList.add("is-visible"); });
+    }, 2500);
   } else {
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
