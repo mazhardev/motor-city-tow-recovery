@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages.
 Everything that changes per business lives in **`assets/js/config.js`**:
 business name, slogan, phone, email, address, hours, service area, map location and the contact form address.
 
-**Still placeholders (waiting on the client):** phone number, email and street address.
+**Still placeholders (waiting on the client):** phone number and email. Address: 15305 Schoolcraft St, Detroit, MI 48227.
 
 The page title and description in the `<head>` of `index.html` also mention the name and city
 for search engines; update them if the business name changes.

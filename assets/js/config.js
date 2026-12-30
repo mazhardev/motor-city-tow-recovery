@@ -1,7 +1,7 @@
 /*
  * SITE SETTINGS - edit this one file to update the business details everywhere on the site.
  *
- * NOTE: phone, email and street address below are PLACEHOLDERS until the client sends the real ones.
+ * NOTE: phone and email below are PLACEHOLDERS until the client sends the real ones.
  */
 window.SITE_CONFIG = {
   // Business name shown in the header, footer, page title and search results
@@ -9,15 +9,15 @@ window.SITE_CONFIG = {
   legalName: "Motor City Tow & Recovery LLC",
   slogan: "Detroit Driven. Always Ready.",
 
-  // Contact details (PLACEHOLDERS - replace with the real ones)
+  // Contact details (phone and email are PLACEHOLDERS - replace with the real ones)
   phoneDisplay: "(313) 555-0100",
   phoneLink: "+13135550100", // digits only, with country code, used for the Call Now buttons
   email: "info@example.com",
   address: {
-    street: "Street address coming soon",
+    street: "15305 Schoolcraft St",
     city: "Detroit",
     region: "MI",
-    postalCode: "",
+    postalCode: "48227",
     country: "US"
   },
 
@@ -27,8 +27,8 @@ window.SITE_CONFIG = {
   serviceArea: ["Detroit", "Wayne County", "Oakland County", "Macomb County"],
 
   // Google Map (free embed, no API key). Any place name or address works here.
-  mapQuery: "Detroit, Michigan",
-  mapZoom: 10,
+  mapQuery: "15305 Schoolcraft St, Detroit, MI 48227",
+  mapZoom: 11,
 
   // Contact form: paste a form service URL here (for example a free Formspree form:
   // "https://formspree.io/f/xxxxxxx"). Leave empty and the form opens the visitor's

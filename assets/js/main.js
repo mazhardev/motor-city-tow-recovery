@@ -85,6 +85,7 @@
       "email": cfg.email,
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": addr.street || undefined,
         "addressLocality": addr.city,
         "addressRegion": addr.region,
         "postalCode": addr.postalCode || undefined,
