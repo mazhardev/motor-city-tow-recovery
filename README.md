@@ -22,7 +22,7 @@ To receive submissions directly instead, create a free form (for example on Form
 ## Files
 
 - `index.html` - the page
-- `assets/css/styles.css` - styles (black / white / charcoal palette, logo blue as accent)
+- `assets/css/styles.css` - styles (layout follows the client's reference style; black / white / charcoal palette, logo blue as accent)
 - `assets/js/config.js` - business details
 - `assets/js/main.js` - menu, form, map and search engine data
 - `assets/img/` - logo and photos supplied by the client
