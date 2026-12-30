@@ -150,6 +150,7 @@
     if (open) placeMenu();
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("nav-open", open);
+    document.documentElement.classList.toggle("nav-open", open);
   }
   // Start the mobile menu right under the header, wherever the header sits on screen
   function placeMenu() {
