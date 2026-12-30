@@ -27,3 +27,30 @@ request already typed, addressed to `whatsappNumber` in `config.js`. The visitor
 - `assets/js/main.js` - menu, form, map and search engine data
 - `assets/img/` - logo and photos supplied by the client
 - `robots.txt`, `sitemap.xml` - basic SEO
+
+## Admin panel version (branch `admin-panel`)
+
+The same site, served by a small Node.js server (no outside packages) with an admin panel at `/admin`.
+From the admin panel the owner can change the business name, phone, WhatsApp number, email, address,
+map, hours, service area, the text of all 11 services, and replace any of the 9 photos.
+
+Edited content is saved in `data/content.json` and uploaded photos in `assets/img/uploads/`
+(both stay on the server and are not in git). The static `assets/js/config.js` is only the starting point.
+
+### Run it
+    node server/set-password.js   # set the admin password (10+ characters)
+    node server/server.js         # http://127.0.0.1:3000, admin at /admin
+
+### Deploy on a VPS (Ubuntu, e.g. DigitalOcean $6 droplet)
+1. Install Node.js 20+ and Caddy.
+2. `sudo useradd -r -m motorcity`, clone this repo to `/srv/motor-city-tow-recovery`, `git checkout admin-panel`,
+   `sudo chown -R motorcity /srv/motor-city-tow-recovery`.
+3. As that user: `node server/set-password.js`.
+4. Copy `deploy/motorcity.service` to `/etc/systemd/system/`, then `sudo systemctl enable --now motorcity`.
+5. Put the real domain in `deploy/Caddyfile`, copy it to `/etc/caddy/Caddyfile`, `sudo systemctl reload caddy`.
+6. Point the domain's A records (`@` and `www`) to the droplet's IP. Caddy sets up https on its own.
+7. Update `siteUrl` in the admin-free fields of `assets/js/config.js`, plus `robots.txt`, `sitemap.xml`
+   and the canonical/OG tags in `index.html`, to the new domain.
+
+The sign-in cookie is marked Secure, so the admin panel only works over https
+(for local testing over http, start the server with `SECURE_COOKIE=0`).

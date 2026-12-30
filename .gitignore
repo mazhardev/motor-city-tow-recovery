@@ -1,0 +1,4 @@
+# Admin panel data (password hash, edited content) and uploaded photos stay on the server only
+data/
+assets/img/uploads/
+node_modules/

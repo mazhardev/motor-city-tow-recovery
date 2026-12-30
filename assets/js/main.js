@@ -85,6 +85,36 @@
     });
   }
 
+  // Content managed from the admin panel (only present when the site runs on its own server)
+  if (Array.isArray(cfg.services)) {
+    cfg.services.forEach(function (svc, i) {
+      if (!svc) return;
+      var t = document.querySelector('[data-svc-title="' + i + '"]');
+      var d = document.querySelector('[data-svc-text="' + i + '"]');
+      if (t && svc.title) t.textContent = svc.title;
+      if (d && svc.text) d.textContent = svc.text;
+    });
+  }
+  if (Array.isArray(cfg.hours)) {
+    cfg.hours.forEach(function (row, i) {
+      if (!row) return;
+      var l = document.querySelector('[data-hours-label="' + i + '"]');
+      var v = document.querySelector('[data-hours-value="' + i + '"]');
+      if (l && row.label) l.textContent = row.label;
+      if (v && row.value) v.textContent = row.value;
+    });
+  }
+  if (cfg.images && typeof cfg.images === "object") {
+    document.querySelectorAll("img[data-img]").forEach(function (img) {
+      var src = cfg.images[img.getAttribute("data-img")];
+      if (typeof src === "string" && /^assets\/img\/[\w\-\/.]+$/.test(src)) {
+        img.src = src;
+        img.removeAttribute("width");
+        img.removeAttribute("height");
+      }
+    });
+  }
+
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
