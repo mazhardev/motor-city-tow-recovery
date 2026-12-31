@@ -18,7 +18,8 @@ Copy the droplet's IPv4 address.
 
 ## 2. Point the domain (5 min, then wait for DNS)
 Namecheap > Domain List > the domain > **Advanced DNS**:
-- Delete the parking records (CNAME www / URL redirect).
+- Keep **Nameservers** on Namecheap BasicDNS (Domain tab).
+- Delete the default parking records (URL Redirect for `@`, CNAME `www` to parkingpage).
 - Add `A Record`, Host `@`, Value = droplet IP, TTL Automatic
 - Add `A Record`, Host `www`, Value = droplet IP, TTL Automatic
 Check with `dig +short motorcitytow.city` until it shows the IP.
@@ -34,11 +35,16 @@ git clone -b admin-panel https://github.com/mazhardev/motor-city-tow-recovery /s
 cd /srv/motor-city-tow-recovery
 ```
 
-Switch the site address from GitHub Pages to the domain:
+The branch already uses https://motorcitytow.city/ for the canonical link, sitemap, robots and settings.
+If the buyer ends up with another domain, swap it everywhere first:
 ```bash
-DOMAIN=motorcitytow.city
-sed -i "s#https://mazhardev.github.io/motor-city-tow-recovery/#https://$DOMAIN/#g" \
-  index.html robots.txt sitemap.xml assets/js/config.js
+# only if the domain is NOT motorcitytow.city
+NEW=example.com
+sed -i "s#motorcitytow.city#$NEW#g" index.html robots.txt sitemap.xml assets/js/config.js deploy/Caddyfile
+```
+
+Set the admin password:
+```bash
 chown -R motorcity:motorcity /srv/motor-city-tow-recovery
 sudo -u motorcity node server/set-password.js     # admin password, 10+ characters
 ```
@@ -47,12 +53,12 @@ Run it as a service and turn on https:
 ```bash
 cp deploy/motorcity.service /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now motorcity
-sed "s/example.com/$DOMAIN/g" deploy/Caddyfile > /etc/caddy/Caddyfile
+cp deploy/Caddyfile /etc/caddy/Caddyfile
 systemctl reload caddy
 ```
 
 ## 4. Test (10 min)
-- [ ] `https://motorcitytow.city` and `https://www.motorcitytow.city` open with the lock icon
+- [ ] `https://motorcitytow.city` opens with the lock icon, and `www.` redirects to it
 - [ ] Desktop and phone: menu, Call Now, map, WhatsApp form
 - [ ] `/admin`: sign in, change the phone number, Save, refresh the site, see it change, change it back
 - [ ] Replace one photo in the admin panel, check it on the site, then press "Use original"
@@ -62,4 +68,3 @@ systemctl reload caddy
 - Put the real phone, email and WhatsApp number in through `/admin` when the buyer sends them.
 - Backups: the only files that change are `data/` and `assets/img/uploads/`. Turn on DigitalOcean weekly backups ($1.20/mo) or copy those two folders.
 - Update the code later: `cd /srv/motor-city-tow-recovery && sudo -u motorcity git pull && systemctl restart motorcity`
-  (the domain edits from step 3 are local; commit them to the branch first, or re-run the `sed` after pulling).

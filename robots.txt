@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mazhardev.github.io/motor-city-tow-recovery/sitemap.xml
+Sitemap: https://motorcitytow.city/sitemap.xml
