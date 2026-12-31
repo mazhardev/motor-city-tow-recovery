@@ -1,7 +1,7 @@
 /*
  * SITE SETTINGS - edit this one file to update the business details everywhere on the site.
  *
- * NOTE: phone and WhatsApp below are PLACEHOLDERS until the client sends the real ones.
+ * NOTE: phone and email below are PLACEHOLDERS until the client sends the real ones.
  */
 window.SITE_CONFIG = {
   // Business name shown in the header, footer, page title and search results
@@ -9,10 +9,10 @@ window.SITE_CONFIG = {
   legalName: "Motor City Tow & Recovery LLC",
   slogan: "Detroit Driven. Always Ready.",
 
-  // Contact details (phone and WhatsApp are PLACEHOLDERS - replace with the real ones)
+  // Contact details (phone and email are PLACEHOLDERS - replace with the real ones)
   phoneDisplay: "(313) 555-0100",
   phoneLink: "+13135550100", // digits only, with country code, used for the Call Now buttons
-  email: "Dbailey0409@yahoo.com",
+  email: "info@example.com",
   address: {
     street: "15305 Schoolcraft St",
     city: "Detroit",
