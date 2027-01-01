@@ -1,7 +1,7 @@
 /*
  * SITE SETTINGS - edit this one file to update the business details everywhere on the site.
  *
- * NOTE: phone and email below are PLACEHOLDERS until the client sends the real ones.
+ * NOTE: phone is the client's real number; email is still a PLACEHOLDER.
  */
 window.SITE_CONFIG = {
   // Business name shown in the header, footer, page title and search results
@@ -9,9 +9,9 @@ window.SITE_CONFIG = {
   legalName: "Motor City Tow & Recovery LLC",
   slogan: "Detroit Driven. Always Ready.",
 
-  // Contact details (phone and email are PLACEHOLDERS - replace with the real ones)
-  phoneDisplay: "(313) 555-0100",
-  phoneLink: "+13135550100", // digits only, with country code, used for the Call Now buttons
+  // Contact details (email is still a PLACEHOLDER - replace with the real one)
+  phoneDisplay: "(313) 683-9994",
+  phoneLink: "+13136839994", // digits only, with country code, used for the Call Now buttons
   email: "info@example.com",
   address: {
     street: "15305 Schoolcraft St",
@@ -32,8 +32,8 @@ window.SITE_CONFIG = {
 
   // Contact form: pressing Send opens WhatsApp with the visitor's request already typed,
   // addressed to this number. Digits only, with country code (1 for the US), no + or spaces.
-  // PLACEHOLDER - replace with the business's real WhatsApp number.
-  whatsappNumber: "13135550100",
+  // Same as the phone number for now; not yet confirmed by the client as their WhatsApp number.
+  whatsappNumber: "13136839994",
 
   // Live website address (used for search engines and link previews)
   siteUrl: "https://mazhardev.github.io/motor-city-tow-recovery/"
