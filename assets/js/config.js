@@ -32,8 +32,8 @@ window.SITE_CONFIG = {
 
   // Contact form: pressing Send opens WhatsApp with the visitor's request already typed,
   // addressed to this number. Digits only, with country code (1 for the US), no + or spaces.
-  // Same as the phone number for now; not yet confirmed by the client as their WhatsApp number.
-  whatsappNumber: "13136839994",
+  // The client's WhatsApp number (separate from the call number).
+  whatsappNumber: "15869146552",
 
   // Live website address (used for search engines and link previews)
   siteUrl: "https://mazhardev.github.io/motor-city-tow-recovery/"

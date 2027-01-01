@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript, no build step. Hosted on GitHub Pages.
 Everything that changes per business lives in **`assets/js/config.js`**:
 business name, slogan, phone, email, address, hours, service area, map location and the contact form address.
 
-**Phone:** (313) 683-9994 (from the client). **Email:** none yet (hidden until the professional email is set up). WhatsApp uses the phone number until the client confirms it. Address: 15305 Schoolcraft St, Detroit, MI 48227.
+**Phone:** (313) 683-9994 (from the client). **Email:** none yet (hidden until the professional email is set up). WhatsApp: +1 (586) 914-6552 (separate from the call number). Address: 15305 Schoolcraft St, Detroit, MI 48227.
 
 The page title and description in the `<head>` of `index.html` also mention the name and city
 for search engines; update them if the business name changes.
@@ -17,7 +17,7 @@ for search engines; update them if the business name changes.
 
 Pressing **Send Request** (with the WhatsApp icon) opens WhatsApp (the app on phones, WhatsApp Web on computers) with the visitor's
 request already typed, addressed to `whatsappNumber` in `config.js`. The visitor then presses send in WhatsApp.
-It uses the phone number, (313) 683-9994, until the client confirms their WhatsApp number.
+It goes to the client's WhatsApp number, +1 (586) 914-6552.
 
 ## Files
 
