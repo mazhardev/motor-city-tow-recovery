@@ -1,7 +1,7 @@
 /*
  * SITE SETTINGS - edit this one file to update the business details everywhere on the site.
  *
- * NOTE: phone is the client's real number; email is still a PLACEHOLDER.
+ * NOTE: phone is the client's real number. Email is empty until the client's professional email is set up.
  */
 window.SITE_CONFIG = {
   // Business name shown in the header, footer, page title and search results
@@ -9,10 +9,10 @@ window.SITE_CONFIG = {
   legalName: "Motor City Tow & Recovery LLC",
   slogan: "Detroit Driven. Always Ready.",
 
-  // Contact details (email is still a PLACEHOLDER - replace with the real one)
+  // Contact details. Leave email empty to hide the email lines; fill it in and they show up again.
   phoneDisplay: "(313) 683-9994",
   phoneLink: "+13136839994", // digits only, with country code, used for the Call Now buttons
-  email: "info@example.com",
+  email: "",
   address: {
     street: "15305 Schoolcraft St",
     city: "Detroit",

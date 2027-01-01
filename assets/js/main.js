@@ -56,6 +56,9 @@
     document.querySelectorAll("[data-mailto]").forEach(function (el) {
       el.setAttribute("href", "mailto:" + cfg.email);
     });
+    document.querySelectorAll("[data-email-item]").forEach(function (el) {
+      el.hidden = false;
+    });
   }
 
   document.querySelectorAll("[data-cfg-list]").forEach(function (el) {
@@ -103,7 +106,7 @@
       "image": (cfg.siteUrl || "") + "assets/img/flatbed.jpg",
       "logo": (cfg.siteUrl || "") + "assets/img/logo.png",
       "telephone": cfg.phoneLink,
-      "email": cfg.email,
+      "email": cfg.email || undefined,
       "address": {
         "@type": "PostalAddress",
         "streetAddress": addr.street || undefined,
