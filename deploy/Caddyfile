@@ -1,0 +1,9 @@
+# motorcitytow.city - Caddy gets and renews the https certificate by itself.
+www.motorcitytow.city {
+	redir https://motorcitytow.city{uri} permanent
+}
+
+motorcitytow.city {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

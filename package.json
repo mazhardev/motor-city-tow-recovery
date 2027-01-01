@@ -1,0 +1,10 @@
+{
+  "name": "motor-city-tow-recovery",
+  "private": true,
+  "description": "Motor City Tow & Recovery website with a small admin panel",
+  "scripts": {
+    "start": "node server/server.js",
+    "set-password": "node server/set-password.js"
+  },
+  "engines": { "node": ">=18" }
+}

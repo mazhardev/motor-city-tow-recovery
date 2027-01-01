@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Motor City Tow &amp; Recovery</title>
+<link rel="icon" href="/assets/img/favicon.png">
+<style>
+  :root { --bg:#0d0d0e; --panel:#151517; --line:#2a2a2e; --text:#f2f2f2; --muted:#9a9aa2; --accent:#3b8fe0; --bad:#e5484d; --good:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
+  header img { height:40px; }
+  header .right { display:flex; gap:10px; align-items:center; }
+  main { max-width:960px; margin:0 auto; padding:24px 20px 80px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; font-weight:600; }
+  h2 { font-size:.78rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0 0 14px; font-weight:600; }
+  section { background:var(--panel); border:1px solid var(--line); padding:20px; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .grid .full { grid-column:1 / -1; }
+  label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px; }
+  input[type=text], input[type=email], input[type=password], textarea { width:100%; background:#0f0f11; border:1px solid var(--line); color:var(--text); padding:10px 12px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:0; }
+  .btn { background:var(--text); color:#000; border:0; padding:11px 18px; font:600 .78rem/1 inherit; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; }
+  .btn--ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .hint { color:var(--muted); font-size:.82rem; margin:6px 0 0; }
+  .svc { border-top:1px solid var(--line); padding-top:12px; margin-top:12px; }
+  .svc:first-of-type { border-top:0; margin-top:0; padding-top:0; }
+  .photos { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:14px; }
+  .photo { border:1px solid var(--line); background:#0f0f11; }
+  .photo img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#1b1b1e; }
+  .photo .body { padding:10px; }
+  .photo .name { font-weight:600; font-size:.9rem; margin-bottom:8px; }
+  .photo .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .photo .btn { padding:9px 10px; font-size:.68rem; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#222; border:1px solid var(--line); padding:10px 16px; display:none; }
+  .toast.good { border-color:var(--good); } .toast.bad { border-color:var(--bad); }
+  .login { max-width:380px; margin:12vh auto; }
+  .err { color:var(--bad); min-height:1.4em; margin:8px 0 0; }
+  .savebar { position:sticky; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:12px 0; display:flex; justify-content:flex-end; gap:10px; }
+  [hidden] { display:none !important; }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="/"><img src="/assets/img/logo.png" alt="Motor City Tow and Recovery"></a>
+  <div class="right">
+    <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">View site</a>
+    <button class="btn btn--ghost" id="logout" hidden>Sign out</button>
+  </div>
+</header>
+
+<div id="loginView" class="login" hidden>
+  <section>
+    <h1>Admin sign in</h1>
+    <p class="hint" id="noPassword" hidden>No admin password is set yet. Run <code>node server/set-password.js</code> on the server first.</p>
+    <form id="loginForm">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="current-password" required>
+      <p class="err" id="loginErr"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+</div>
+
+<main id="editView" hidden>
+  <h1>Website content</h1>
+  <p class="hint" style="margin-bottom:20px">Change anything below, then press Save. The website updates right away.</p>
+
+  <section>
+    <h2>Business</h2>
+    <div class="grid">
+      <div><label for="businessName">Business name</label><input type="text" id="businessName" data-k="businessName"></div>
+      <div><label for="legalName">Legal name (footer)</label><input type="text" id="legalName" data-k="legalName"></div>
+      <div class="full"><label for="slogan">Slogan</label><input type="text" id="slogan" data-k="slogan"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="grid">
+      <div><label for="phoneDisplay">Phone (as shown)</label><input type="text" id="phoneDisplay" data-k="phoneDisplay" placeholder="(313) 555-0100"></div>
+      <div><label for="phoneLink">Phone for Call buttons (with country code)</label><input type="text" id="phoneLink" data-k="phoneLink" placeholder="+13135550100"></div>
+      <div><label for="whatsappNumber">WhatsApp number (with country code)</label><input type="text" id="whatsappNumber" data-k="whatsappNumber" placeholder="13135550100"><p class="hint">The request form sends messages to this number.</p></div>
+      <div><label for="email">Email</label><input type="email" id="email" data-k="email"></div>
+      <div class="full"><label for="street">Street</label><input type="text" id="street" data-a="street"></div>
+      <div><label for="city">City</label><input type="text" id="city" data-a="city"></div>
+      <div class="grid" style="gap:10px">
+        <div><label for="region">State</label><input type="text" id="region" data-a="region"></div>
+        <div><label for="postalCode">ZIP</label><input type="text" id="postalCode" data-a="postalCode"></div>
+      </div>
+      <div class="full"><label for="mapQuery">Map location (address or place name)</label><input type="text" id="mapQuery" data-k="mapQuery"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hours &amp; service area</h2>
+    <div class="grid">
+      <div><label for="hoursShort">Short hours (footer)</label><input type="text" id="hoursShort" data-k="hoursShort"></div>
+      <div><label for="hoursLong">Hours sentence (contact section)</label><input type="text" id="hoursLong" data-k="hoursLong"></div>
+    </div>
+    <div id="hoursRows" class="grid" style="margin-top:14px"></div>
+    <div style="margin-top:14px"><label for="serviceArea">Service area (separate with commas)</label><input type="text" id="serviceArea"></div>
+  </section>
+
+  <section>
+    <h2>Services</h2>
+    <div id="services"></div>
+  </section>
+
+  <section>
+    <h2>Photos</h2>
+    <p class="hint" style="margin:-6px 0 14px">JPG, PNG or WebP, up to 6 MB. Wide photos work best. A new photo shows on the site right away.</p>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <div class="savebar">
+    <button class="btn" id="save">Save changes</button>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var SLOT_NAMES = {
+    hero: "Top of page (main photo)", about: "About section", strip1: "Photo strip 1", strip2: "Photo strip 2", strip3: "Photo strip 3",
+    jumpStart: "Jump-Starts card", tireChange: "Tire Changes card", lockout: "Vehicle Lockout card", fuelDelivery: "Fuel Delivery card"
+  };
+  var content = null, defaults = {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  function api(method, url, body) {
+    return fetch(url, {
+      method: method, credentials: "same-origin",
+      headers: body ? { "Content-Type": "application/json", "X-Requested-With": "mct-admin" } : { "X-Requested-With": "mct-admin" },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) { var e = new Error(data.error || "Something went wrong"); e.status = r.status; throw e; }
+        return data;
+      });
+    });
+  }
+  function toast(msg, ok) {
+    var t = $("toast"); t.textContent = msg; t.className = "toast " + (ok ? "good" : "bad"); t.style.display = "block";
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.style.display = "none"; }, 3200);
+  }
+  function showLogin(passwordSet) {
+    $("editView").hidden = true; $("logout").hidden = true; $("loginView").hidden = false;
+    $("noPassword").hidden = passwordSet;
+    $("pw").focus();
+  }
+  function field(labelText, value, max, multiline) {
+    var wrap = document.createElement("div");
+    var label = document.createElement("label"); label.textContent = labelText;
+    var input = document.createElement(multiline ? "textarea" : "input");
+    if (!multiline) input.type = "text";
+    input.value = value || ""; input.maxLength = max;
+    wrap.appendChild(label); wrap.appendChild(input);
+    return { wrap: wrap, input: input };
+  }
+
+  function render() {
+    document.querySelectorAll("[data-k]").forEach(function (el) { el.value = content[el.getAttribute("data-k")] || ""; });
+    document.querySelectorAll("[data-a]").forEach(function (el) { el.value = (content.address || {})[el.getAttribute("data-a")] || ""; });
+    $("serviceArea").value = (content.serviceArea || []).join(", ");
+
+    var hr = $("hoursRows"); hr.textContent = "";
+    (content.hours || []).forEach(function (row, i) {
+      var a = field("Hours row " + (i + 1) + " label", row.label, 40);
+      var b = field("Hours row " + (i + 1) + " value", row.value, 40);
+      a.input.setAttribute("data-hl", i); b.input.setAttribute("data-hv", i);
+      hr.appendChild(a.wrap); hr.appendChild(b.wrap);
+    });
+
+    var sv = $("services"); sv.textContent = "";
+    (content.services || []).forEach(function (s, i) {
+      var box = document.createElement("div"); box.className = "svc grid";
+      var t = field("Service " + (i + 1) + " name", s.title, 60);
+      var d = field("Description", s.text, 300, true);
+      t.input.setAttribute("data-st", i); d.input.setAttribute("data-sd", i);
+      d.wrap.className = "full";
+      box.appendChild(t.wrap); box.appendChild(d.wrap); sv.appendChild(box);
+    });
+
+    var ph = $("photos"); ph.textContent = "";
+    Object.keys(SLOT_NAMES).forEach(function (slot) {
+      var card = document.createElement("div"); card.className = "photo";
+      var img = document.createElement("img"); img.alt = SLOT_NAMES[slot];
+      var custom = content.images && content.images[slot];
+      img.src = "/" + (custom || defaults[slot] || "");
+      var body = document.createElement("div"); body.className = "body";
+      var name = document.createElement("div"); name.className = "name"; name.textContent = SLOT_NAMES[slot];
+      var row = document.createElement("div"); row.className = "row";
+      var file = document.createElement("input"); file.type = "file"; file.accept = "image/jpeg,image/png,image/webp"; file.hidden = true;
+      var pick = document.createElement("button"); pick.className = "btn"; pick.type = "button"; pick.textContent = "Replace";
+      pick.onclick = function () { file.click(); };
+      file.onchange = function () { if (file.files[0]) upload(slot, file.files[0], img, pick); file.value = ""; };
+      row.appendChild(pick); row.appendChild(file);
+      if (custom) {
+        var reset = document.createElement("button"); reset.className = "btn btn--ghost"; reset.type = "button"; reset.textContent = "Use original";
+        reset.onclick = function () {
+          api("POST", "/admin/api/reset-photo", { slot: slot }).then(function () { delete content.images[slot]; render(); toast("Original photo restored", true); })
+            .catch(function (e) { toast(e.message); });
+        };
+        row.appendChild(reset);
+      }
+      body.appendChild(name); body.appendChild(row);
+      card.appendChild(img); card.appendChild(body); ph.appendChild(card);
+    });
+  }
+
+  function upload(slot, f, img, btn) {
+    if (f.size > 6 * 1024 * 1024) return toast("Photo is too large (6 MB max)");
+    btn.disabled = true; btn.textContent = "Uploading…";
+    var r = new FileReader();
+    r.onload = function () {
+      api("POST", "/admin/api/upload", { slot: slot, data: r.result }).then(function (res) {
+        content.images = content.images || {}; content.images[slot] = res.src; render(); toast("Photo updated", true);
+      }).catch(function (e) { toast(e.message); btn.disabled = false; btn.textContent = "Replace"; });
+    };
+    r.readAsDataURL(f);
+  }
+
+  function collect() {
+    var out = {};
+    document.querySelectorAll("[data-k]").forEach(function (el) { out[el.getAttribute("data-k")] = el.value; });
+    out.address = {};
+    document.querySelectorAll("[data-a]").forEach(function (el) { out.address[el.getAttribute("data-a")] = el.value; });
+    out.serviceArea = $("serviceArea").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+    out.hours = (content.hours || []).map(function (_, i) {
+      return { label: document.querySelector('[data-hl="' + i + '"]').value, value: document.querySelector('[data-hv="' + i + '"]').value };
+    });
+    out.services = (content.services || []).map(function (_, i) {
+      return { title: document.querySelector('[data-st="' + i + '"]').value, text: document.querySelector('[data-sd="' + i + '"]').value };
+    });
+    return out;
+  }
+
+  function loadEditor() {
+    return api("GET", "/admin/api/content").then(function (data) {
+      content = data.content;
+      $("loginView").hidden = true; $("editView").hidden = false; $("logout").hidden = false;
+      render();
+    });
+  }
+
+  // Original photo paths, read from the public page so "Use original" previews are right
+  fetch("/", { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    doc.querySelectorAll("img[data-img]").forEach(function (im) { defaults[im.getAttribute("data-img")] = im.getAttribute("src"); });
+    if (content) render();
+  }).catch(function () {});
+
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault(); $("loginErr").textContent = "";
+    api("POST", "/admin/api/login", { password: $("pw").value }).then(function () { $("pw").value = ""; return loadEditor(); })
+      .catch(function (err) { $("loginErr").textContent = err.message; });
+  });
+  $("logout").addEventListener("click", function () {
+    api("POST", "/admin/api/logout", {}).then(function () { showLogin(true); });
+  });
+  $("save").addEventListener("click", function () {
+    var b = $("save"); b.disabled = true; b.textContent = "Saving…";
+    api("PUT", "/admin/api/content", collect()).then(function (res) { content = res.content; render(); toast("Saved. The website is updated.", true); })
+      .catch(function (e) { if (e.status === 401) showLogin(true); toast(e.message); })
+      .then(function () { b.disabled = false; b.textContent = "Save changes"; });
+  });
+
+  api("GET", "/admin/api/session").then(function (s) {
+    if (s.signedIn) loadEditor(); else showLogin(s.passwordSet);
+  }).catch(function () { showLogin(true); });
+})();
+</script>
+</body>
+</html>

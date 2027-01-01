@@ -36,5 +36,5 @@ window.SITE_CONFIG = {
   whatsappNumber: "13136839994",
 
   // Live website address (used for search engines and link previews)
-  siteUrl: "https://mazhardev.github.io/motor-city-tow-recovery/"
+  siteUrl: "https://motorcitytow.city/"
 };
