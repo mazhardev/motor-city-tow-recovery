@@ -204,6 +204,7 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
 .svc__img--wrecker { object-position: 52% 50%; }
 .svc__img--flatbed { object-position: 50% 50%; }
 .svc__img--recovery { object-position: 62% 50%; }
+.svc__img--transport { object-position: 58% 50%; }
 
 /* Two-photo strip under the towing cards */
 .photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
