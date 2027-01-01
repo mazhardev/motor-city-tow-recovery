@@ -194,6 +194,16 @@ ul, ol, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
 }
 .svc__visual--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,13,14,0) 55%, rgba(13,13,14,.45) 100%); pointer-events: none; }
 .svc:hover .svc__visual--photo img { transform: scale(1.04); }
+/* Service cards with a photo and a label: darker top and bottom so the label and card stay readable */
+.svc__visual--tagged::after { background: linear-gradient(180deg, rgba(13,13,14,.55) 0%, rgba(13,13,14,.12) 28%, rgba(13,13,14,0) 50%, rgba(13,13,14,.5) 100%); }
+.svc__visual--tagged .svc__tag {
+  z-index: 2; color: var(--text); background: rgba(13,13,14,.62);
+  padding: 6px 10px; border: 1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.svc__img--wrecker { object-position: 52% 50%; }
+.svc__img--flatbed { object-position: 50% 50%; }
+.svc__img--recovery { object-position: 62% 50%; }
 
 /* Two-photo strip under the towing cards */
 .photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
